@@ -80,10 +80,11 @@
                     </StackPanel>
                     <Grid Grid.Row="3">
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                            <Button x:Name="StartButton" Content="Start Android" Click="Start_Click" Background="#8B5CF6" Foreground="White" Padding="20,11" FontWeight="Bold" BorderThickness="0"/>
-                            <Button x:Name="StopButton" Content="Stop VM" Click="Stop_Click" Margin="10,0,0,0" Padding="20,11" IsEnabled="False"/>
-                        </StackPanel>
+                        <WrapPanel Margin="0,0,0,14">
+                            <Button x:Name="StartButton" Content="Start Android" Click="Start_Click" Background="#8B5CF6" Foreground="White" Padding="20,11" FontWeight="Bold" BorderThickness="0" Margin="0,0,8,6"/>
+                            <Button x:Name="StopButton" Content="Stop VM" Click="Stop_Click" Padding="20,11" IsEnabled="False" Margin="0,0,8,6"/>
+                            <Button x:Name="CheckUpdatesButton" Content="Проверить обновления" Click="CheckUpdatesButton_Click" Padding="14,11" Margin="0,0,0,6"/>
+                        </WrapPanel>
                         <StackPanel Grid.Row="1">
                             <TextBlock Text="Activity log" Foreground="#A1A1AA" Margin="0,0,0,7"/>
                             <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="#0B0D13" Foreground="#D4D4D8" BorderBrush="#303442" Padding="10"/>
