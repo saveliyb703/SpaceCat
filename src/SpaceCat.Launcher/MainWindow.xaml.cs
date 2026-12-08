@@ -67,8 +67,10 @@ public partial class MainWindow : Window
                 ? urlElement.GetString() ?? "https://github.com/saveliyb703/SpaceCat/releases" 
                 : "https://github.com/saveliyb703/SpaceCat/releases";
 
-            if (!Version.TryParse(tag.TrimStart('v', 'V'), out var latestVersion))
+            if (!Version.TryParse(tag.TrimStart('v', 'V'), out var parsedVersion))
                 throw new InvalidDataException("Release tag has an invalid version: " + tag);
+            var latestVersion = new Version(parsedVersion.Major, parsedVersion.Minor,
+                Math.Max(parsedVersion.Build, 0), Math.Max(parsedVersion.Revision, 0));
 
             var currentVersion = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 0, 0, 0);
             if (latestVersion <= currentVersion)
