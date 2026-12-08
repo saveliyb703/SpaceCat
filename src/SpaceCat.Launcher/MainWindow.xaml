@@ -1,0 +1,97 @@
+<Window x:Class="SpaceCat.Launcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SpaceCat" Height="740" Width="1120" MinHeight="650" MinWidth="940"
+        Background="#0D0F17" Foreground="#F4F4F5" WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0,0,0,22">
+            <StackPanel>
+                <TextBlock Text="SpaceCat" FontSize="32" FontWeight="Bold"/>
+                <TextBlock Text="Android-x86 virtual machine manager" Foreground="#A1A1AA" FontSize="14"/>
+            </StackPanel>
+            <Border DockPanel.Dock="Right" Background="#211B35" CornerRadius="14" Padding="12,7" VerticalAlignment="Center">
+                <TextBlock Text="WINDOWS MVP" Foreground="#C4B5FD" FontWeight="SemiBold"/>
+            </Border>
+        </DockPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.05*"/>
+                <ColumnDefinition Width="1.3*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="#171923" CornerRadius="16" Padding="20" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Android system" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                    <TextBlock Text="Android-x86 ISO" Foreground="#A1A1AA"/>
+                    <DockPanel Margin="0,6,0,14">
+                        <Button Content="Browse…" Click="BrowseIso_Click" Padding="12,7" DockPanel.Dock="Right"/>
+                        <TextBox x:Name="IsoPathBox" IsReadOnly="True" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+                    </DockPanel>
+                    <TextBlock Text="QEMU system executable" Foreground="#A1A1AA"/>
+                    <DockPanel Margin="0,6,0,14">
+                        <Button Content="Browse…" Click="BrowseQemu_Click" Padding="12,7" DockPanel.Dock="Right"/>
+                        <TextBox x:Name="QemuPathBox" IsReadOnly="True" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+                    </DockPanel>
+                    <TextBlock Text="QEMU image utility" Foreground="#A1A1AA"/>
+                    <DockPanel Margin="0,6,0,14">
+                        <Button Content="Browse…" Click="BrowseQemuImg_Click" Padding="12,7" DockPanel.Dock="Right"/>
+                        <TextBox x:Name="QemuImgPathBox" IsReadOnly="True" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+                    </DockPanel>
+                    <TextBlock Text="Virtual disk file" Foreground="#A1A1AA"/>
+                    <TextBox x:Name="DiskPathBox" Margin="0,6,0,8" Padding="8"/>
+                    <Button Content="Create 32 GB virtual disk" Click="CreateDisk_Click" Padding="12,10" HorizontalAlignment="Stretch"/>
+                    <TextBlock Text="The disk is stored on your PC. Ensure you have enough free space." TextWrapping="Wrap" Foreground="#A1A1AA" FontSize="11" Margin="0,9,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="#171923" CornerRadius="16" Padding="20" Margin="12,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Performance" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                    <Grid Grid.Row="1" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                            <TextBlock Text="RAM (GB)" Foreground="#A1A1AA"/>
+                            <ComboBox x:Name="RamBox" SelectedIndex="1" Margin="0,6,0,0">
+                                <ComboBoxItem Content="2"/><ComboBoxItem Content="4"/><ComboBoxItem Content="6"/><ComboBoxItem Content="8"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                            <TextBlock Text="CPU cores" Foreground="#A1A1AA"/>
+                            <ComboBox x:Name="CpuBox" SelectedIndex="1" Margin="0,6,0,0">
+                                <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="4"/><ComboBoxItem Content="6"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Grid.Row="2" Margin="0,0,0,18">
+                        <TextBlock Text="Acceleration" Foreground="#A1A1AA"/>
+                        <ComboBox x:Name="AccelBox" SelectedIndex="0" Margin="0,6,0,0">
+                            <ComboBoxItem Content="WHPX (Windows Hypervisor Platform)"/>
+                            <ComboBoxItem Content="Software emulation (slow)"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <Grid Grid.Row="3">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <Button x:Name="StartButton" Content="Start Android" Click="Start_Click" Background="#8B5CF6" Foreground="White" Padding="20,11" FontWeight="Bold" BorderThickness="0"/>
+                            <Button x:Name="StopButton" Content="Stop VM" Click="Stop_Click" Margin="10,0,0,0" Padding="20,11" IsEnabled="False"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Text="Activity log" Foreground="#A1A1AA" Margin="0,0,0,7"/>
+                            <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="#0B0D13" Foreground="#D4D4D8" BorderBrush="#303442" Padding="10"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+        <TextBlock Grid.Row="2" Text="Android and QEMU are separate downloads. Use trusted official sources and respect their licenses." Foreground="#71717A" Margin="2,16,0,0" FontSize="11"/>
+    </Grid>
+</Window>
