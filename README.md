@@ -55,3 +55,13 @@ dotnet run --project .\src\SpaceCat.Launcher\SpaceCat.Launcher.csproj
 SpaceCat source code is provided under the MIT License. Android-x86, QEMU, and other third-party components remain governed by their own licenses. SpaceCat does not bundle proprietary Android images or Google services.
 
 See [ROADMAP.md](ROADMAP.md).
+
+## Automatic updates
+
+The Windows launcher checks the latest stable GitHub Release when it starts. If a newer version is published, it asks before downloading and installing it. You can also use **Проверить обновления** in the launcher.
+
+- Releases must include the `SpaceCat-win-x64.zip` asset; the release workflow creates it for tags named `v*`.
+- To publish a release, push a version tag such as `v1.0.1`, or run **Publish SpaceCat release** manually from GitHub Actions and enter the version.
+- The updater closes SpaceCat, replaces the launcher files, and restarts it. Your Android virtual disk and settings are stored outside the app folder and are not overwritten.
+- Install SpaceCat in a folder writable by your Windows user (for example `%LocalAppData%\\Programs\\SpaceCat`). The updater does not request administrator privileges.
+- Android-x86 and QEMU are not updated by this mechanism; only the SpaceCat launcher is.
