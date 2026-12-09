@@ -196,7 +196,9 @@ catch {
         updater.ArgumentList.Add("-ExecutablePath");
         updater.ArgumentList.Add(executablePath);
 
-        Process.Start(updater) ?? throw new InvalidOperationException("Could not start the update helper.");
+        using var updaterProcess = Process.Start(updater);
+        if (updaterProcess is null)
+            throw new InvalidOperationException("Could not start the update helper.");
         Log("Update downloaded. SpaceCat will close, install the update and restart.");
         Application.Current.Shutdown();
     }
