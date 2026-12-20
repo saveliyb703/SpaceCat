@@ -21,7 +21,7 @@ SpaceCat is a launcher and VM manager, not a new Android operating system. Andro
 - QEMU: install with [Homebrew](https://brew.sh/) using `brew install qemu`.
 - A compatible Android-x86 ISO from its official project or a trusted distribution.
 - On Intel Macs, QEMU can use HVF hardware acceleration. On Apple Silicon, Android-x86 is an x86 guest and must use QEMU's software translation (TCG), which is substantially slower; this is not an ARM-native Android emulator.
-- The downloaded app is not signed or notarized. On first launch, macOS may block it: Control-click `SpaceCat.app`, choose **Open**, then confirm. Only install builds from a source you trust.
+- Release builds are ad-hoc signed, but are not Developer ID signed or notarized. Gatekeeper may still block the first launch. Control-click `SpaceCat.app`, choose **Open**, and confirm. If macOS reports that the app is damaged, and you trust the download from the official release, remove its quarantine attribute with `xattr -dr com.apple.quarantine /Applications/SpaceCat.app`, then open it again.
 
 ### Windows
 
@@ -55,7 +55,7 @@ The disk and settings are kept separately from the application. On macOS, settin
 - Intel Mac: `SpaceCat-macos-x64.zip` containing `SpaceCat.app`.
 - Apple Silicon Mac: `SpaceCat-macos-arm64.zip` containing `SpaceCat.app`.
 - Push a version tag such as `v1.0.1`, or run **Publish SpaceCat release** in GitHub Actions and provide the version.
-- macOS apps are currently unsigned and not notarized; first-launch Gatekeeper approval may be required. The updater links to the correct architecture's release package, but installation on macOS is manual (replace the app in Applications).
+- macOS apps are ad-hoc signed but not Developer ID signed or notarized; first-launch Gatekeeper approval may be required. The updater links to the correct architecture's release package, but installation on macOS is manual (replace the app in Applications).
 
 ## Limitations
 

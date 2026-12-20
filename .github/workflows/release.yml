@@ -88,6 +88,10 @@ jobs:
           </dict></plist>
           PLIST
           sed -i '' "s/__VERSION__/$version/g" "$app/Contents/Info.plist"
+          # Ad-hoc sign the app bundle to avoid an invalid/unsigned bundle warning.
+          # This is not Developer ID signing or Apple notarization.
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict "$app"
           ditto -c -k --sequesterRsrc --keepParent "$app" "./SpaceCat-macos-$ARCH.zip"
       - name: Upload macOS package
         uses: actions/upload-artifact@v4
