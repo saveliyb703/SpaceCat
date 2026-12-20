@@ -68,7 +68,7 @@
               </WrapPanel>
               <StackPanel Grid.Row="1" Spacing="6">
                 <TextBlock Text="Activity log" Foreground="#A1A1AA" />
-                <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="#0B0D13" Foreground="#D4D4D8" BorderBrush="#303442" MinHeight="180" />
+                <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" Background="#0B0D13" Foreground="#D4D4D8" BorderBrush="#303442" MinHeight="180" />
               </StackPanel>
             </Grid>
           </Grid>
