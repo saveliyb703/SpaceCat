@@ -22,4 +22,17 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Build launcher
-        run: dotnet build ./src/SpaceCat.Launcher/SpaceCat.Launcher.csproj --configuration Release
+        shell: bash
+        run: |
+          set +e
+          set -o pipefail
+          dotnet build ./src/SpaceCat.Launcher/SpaceCat.Launcher.csproj --configuration Release --verbosity minimal 2>&1 | tee build.log
+          result=${PIPESTATUS[0]}
+          if [[ "$result" -ne 0 ]]; then
+            echo '### Compiler errors' >> "$GITHUB_STEP_SUMMARY"
+            grep -E 'error [A-Z]+[0-9]+:' build.log | while IFS= read -r line; do
+              echo "::error::$line"
+              printf '%s\n' "$line" >> "$GITHUB_STEP_SUMMARY"
+            done || true
+          fi
+          exit "$result"
