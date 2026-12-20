@@ -310,15 +310,18 @@ try {
     private static void SelectCombo(ComboBox combo, string value)
     {
         foreach (var item in combo.Items.OfType<ComboBoxItem>())
-            if (string.Equals(item.Content?.ToString(), value, StringComparison.OrdinalIgnoreCase))
+        {
+            var itemValue = item.Content?.ToString()?.Split(' ', 2)[0];
+            if (string.Equals(itemValue, value, StringComparison.OrdinalIgnoreCase))
                 combo.SelectedItem = item;
+        }
     }
 
     private void SaveSettings()
     {
-        if (RamBox.SelectedItem is ComboBoxItem ram && int.TryParse(ram.Content?.ToString(), out var ramGb))
+        if (RamBox.SelectedItem is ComboBoxItem ram && int.TryParse(ram.Content?.ToString()?.Split(' ', 2)[0], out var ramGb))
             _settings.RamGb = ramGb;
-        if (CpuBox.SelectedItem is ComboBoxItem cpu && int.TryParse(cpu.Content?.ToString(), out var cpuCores))
+        if (CpuBox.SelectedItem is ComboBoxItem cpu && int.TryParse(cpu.Content?.ToString()?.Split(' ', 2)[0], out var cpuCores))
             _settings.CpuCores = cpuCores;
         _settings.IsoPath = IsoPathBox.Text ?? "";
         _settings.QemuPath = QemuPathBox.Text ?? "";
