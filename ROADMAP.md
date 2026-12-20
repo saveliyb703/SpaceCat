@@ -1,7 +1,7 @@
 # SpaceCat roadmap
 
-## Milestone 0 — Windows launcher MVP
-- [x] WPF launcher shell
+## Milestone 0 — Cross-platform launcher MVP
+- [x] Avalonia desktop launcher for Windows and macOS
 - [x] Local settings
 - [x] Android ISO selection
 - [x] QEMU executable selection
@@ -26,7 +26,7 @@
 ## Milestone 3 — Performance and usability
 - [ ] Graphics acceleration research and compatibility matrix
 - [ ] Multiple Android instances
-- [ ] Update checker
+- [x] Update checker
 - [ ] Installer and signed release builds
 - [ ] Host hardware compatibility diagnostics
 
