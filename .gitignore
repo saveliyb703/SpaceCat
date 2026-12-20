@@ -10,3 +10,5 @@ obj/
 *.iso
 *.vhd
 *.vhdx
+publish/
+*.app/

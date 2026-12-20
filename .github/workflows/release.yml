@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 jobs:
-  publish:
+  windows:
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -24,23 +24,91 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Publish self-contained Windows app
+      - name: Publish Windows app
         shell: pwsh
         run: |
-          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
-            $version = "${{ inputs.version }}"
-            $tag = "v$version"
-          } else {
-            $tag = "${{ github.ref_name }}"
-            $version = $tag.TrimStart("v")
-          }
-          dotnet publish .\src\SpaceCat.Launcher\SpaceCat.Launcher.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true "-p:Version=$version" --output .\publish
-          Compress-Archive -Path .\publish\* -DestinationPath .\SpaceCat-win-x64.zip -Force
-          "RELEASE_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") { $version = "${{ inputs.version }}" }
+          else { $version = "${{ github.ref_name }}".TrimStart("v") }
+          dotnet publish ./src/SpaceCat.Launcher/SpaceCat.Launcher.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true "-p:Version=$version" --output ./publish
+          Compress-Archive -Path ./publish/* -DestinationPath ./SpaceCat-win-x64.zip -Force
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpaceCat-win-x64
+          path: SpaceCat-win-x64.zip
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: osx-arm64
+            arch: arm64
+          - rid: osx-x64
+            arch: x64
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish macOS app
+        shell: bash
+        env:
+          RID: ${{ matrix.rid }}
+          ARCH: ${{ matrix.arch }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then version="$INPUT_VERSION"; else version="${REF_NAME#v}"; fi
+          dotnet publish ./src/SpaceCat.Launcher/SpaceCat.Launcher.csproj \
+            --configuration Release --runtime "$RID" --self-contained true \
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
+            "-p:Version=$version" --output "./publish/$ARCH"
+          app="./SpaceCat.app"
+          mkdir -p "$app/Contents/MacOS"
+          cp -R "./publish/$ARCH/." "$app/Contents/MacOS/"
+          cat > "$app/Contents/Info.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>CFBundleName</key><string>SpaceCat</string>
+            <key>CFBundleDisplayName</key><string>SpaceCat</string>
+            <key>CFBundleIdentifier</key><string>com.spacecat.launcher</string>
+            <key>CFBundleVersion</key><string>__VERSION__</string>
+            <key>CFBundleShortVersionString</key><string>__VERSION__</string>
+            <key>CFBundleExecutable</key><string>SpaceCat</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>LSMinimumSystemVersion</key><string>11.0</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict></plist>
+          PLIST
+          sed -i '' "s/__VERSION__/$version/g" "$app/Contents/Info.plist"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "./SpaceCat-macos-$ARCH.zip"
+      - name: Upload macOS package
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpaceCat-macos-${{ matrix.arch }}
+          path: SpaceCat-macos-${{ matrix.arch }}.zip
+          if-no-files-found: error
+
+  release:
+    runs-on: ubuntu-latest
+    needs: [windows, macos]
+    steps:
+      - name: Download all packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ env.RELEASE_TAG }}
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
           target_commitish: main
           generate_release_notes: true
-          files: SpaceCat-win-x64.zip
+          files: release-assets/*
